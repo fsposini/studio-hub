@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Studio FS">
+<meta name="theme-color" content="#1B549B">
+<title>Studio — Medicina Funzionale & Longevity</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --blu:#1B549B; --blu-d:#143f76; --blu-l:#e9f0f9;
+    --bg:#F4FBF8; --ink:#2b3338; --muted:#545E62;
+    --sec:#ADBBC0; --rame:#9F7A6C; --rame-l:#f3ece8;
+    --line:#dde7e6; --card:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink);background:var(--bg);line-height:1.5;
+       min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 48px}
+
+  /* ── HEADER ── */
+  header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .mono{width:52px;height:52px;border-radius:14px;background:var(--blu);color:#fff;
+        display:grid;place-items:center;font-family:Georgia,'Times New Roman',serif;
+        font-size:24px;font-weight:700;letter-spacing:1px;flex-shrink:0;
+        box-shadow:0 4px 14px rgba(27,84,155,.28)}
+  header h1{font-size:21px;margin:0;color:var(--blu-d);line-height:1.15;font-weight:700}
+  header .sub{font-size:11px;color:var(--muted);text-transform:uppercase;
+              letter-spacing:1.4px;margin-top:3px}
+  .claim{font-size:13px;color:var(--muted);font-style:italic;margin:14px 2px 24px}
+
+  /* ── SECTION LABEL ── */
+  .seclbl{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;
+          color:var(--rame);font-weight:700;margin:22px 4px 12px}
+
+  /* ── GRID ── */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+
+  .tool{display:flex;flex-direction:column;gap:0;text-decoration:none;color:inherit;
+        background:var(--card);border:1px solid var(--line);border-radius:16px;
+        padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.04);
+        transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;
+        position:relative;overflow:hidden}
+  .tool:active{transform:scale(.985)}
+  @media(hover:hover){.tool:hover{box-shadow:0 6px 20px rgba(27,84,155,.13);
+        border-color:var(--blu);transform:translateY(-2px)}}
+  .tool .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+            font-size:24px;margin-bottom:12px;background:var(--blu-l)}
+  .tool h2{font-size:16px;margin:0 0 4px;color:var(--blu-d);font-weight:700}
+  .tool p{font-size:12.5px;margin:0;color:var(--muted);line-height:1.45}
+  .tool .arrow{position:absolute;top:18px;right:18px;color:var(--sec);font-size:18px}
+
+  /* card accents */
+  .t-hrv .ic{background:#eef4fb}
+  .t-resp .ic{background:#eaf5f1}
+  .t-ft .ic{background:#eef3f6}
+  .t-pa .ic{background:var(--rame-l)}
+
+  /* ── SOON ── */
+  .soon{opacity:.5;cursor:default;pointer-events:none}
+  .soon .arrow{font-size:10px;letter-spacing:.5px}
+  .badge-soon{font-size:9px;font-weight:700;color:var(--rame);border:1px solid var(--rame);
+              border-radius:6px;padding:2px 6px;letter-spacing:.5px;
+              position:absolute;top:18px;right:18px}
+
+  footer{margin-top:34px;text-align:center;font-size:11px;color:var(--sec);line-height:1.7}
+  footer b{color:var(--muted)}
+
+  /* ── PIN GATE ── */
+  #gate{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;
+        flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
+  #gate.on{display:flex}
+  #gate .mono{width:64px;height:64px;font-size:30px;border-radius:18px}
+  #gate p{color:var(--muted);font-size:13px;margin:0}
+  #pin{width:180px;text-align:center;font-size:28px;letter-spacing:10px;
+       padding:12px;border:1.5px solid var(--line);border-radius:12px;
+       font-family:inherit;color:var(--ink);background:#fff}
+  #pin:focus{outline:none;border-color:var(--blu);box-shadow:0 0 0 4px rgba(27,84,155,.12)}
+  #pinErr{color:#b3201e;font-size:12px;height:14px;margin:0}
+</style>
+</head>
+<body>
+
+<!-- ─────────── PIN GATE (opzionale) ─────────── -->
+<div id="gate">
+  <div class="mono">SF</div>
+  <p>Inserisci il PIN per accedere</p>
+  <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">
+  <p id="pinErr"></p>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="mono">SF</div>
+    <div>
+      <h1>Studio Clinico</h1>
+      <div class="sub">Medicina Funzionale &amp; Longevity</div>
+    </div>
+  </header>
+  <div class="claim">«Non mi limito a curare la malattia: ti aiuto a recuperare la salute»</div>
+
+  <div class="seclbl">Strumenti clinici</div>
+  <div class="grid">
+
+    <a class="tool t-hrv" href="https://fsposini.github.io/coerenza-hrv/">
+      <span class="arrow">→</span>
+      <div class="ic">❤️</div>
+      <h2>Test HRV</h2>
+      <p>Valutazione della coerenza cardiaca e del sistema nervoso autonomo. Referto immediato per il paziente.</p>
+    </a>
+
+    <a class="tool t-resp" href="https://fsposini.github.io/respiro-pacer/">
+      <span class="arrow">→</span>
+      <div class="ic">🫁</div>
+      <h2>Respiro Pacer</h2>
+      <p>Guida respiratoria di coerenza, test del mattino e test clinico con fascia HRV.</p>
+    </a>
+
+    <a class="tool t-ft" href="https://fsposini.github.io/ft3-ft4/">
+      <span class="arrow">→</span>
+      <div class="ic">🦋</div>
+      <h2>Rapporto FT3/FT4</h2>
+      <p>Calcolo del rapporto tiroideo e pattern di ipotiroidismo funzionale (metodo Conforti).</p>
+    </a>
+
+    <a class="tool t-pa" href="https://fsposini.github.io/phenoage/">
+      <span class="arrow">→</span>
+      <div class="ic">⏳</div>
+      <h2>PhenoAge</h2>
+      <p>Età biologica dagli esami del sangue (formula Liu 2018) con storico per paziente.</p>
+    </a>
+
+  </div>
+
+  <div class="seclbl">In arrivo</div>
+  <div class="grid">
+    <div class="tool soon">
+      <span class="badge-soon">SOON</span>
+      <div class="ic">🧬</div>
+      <h2>Microbiota</h2>
+      <p>L'interpretazione del microbiota resta in studio a casa: tratta referti reali e i dati non escono dal PC.</p>
+    </div>
+  </div>
+
+  <footer>
+    <b>Dr. Federico Sposini</b> — Medicina Funzionale e Longevity<br>
+    federicosposini.it · gli strumenti girano nel browser, i dati restano sul dispositivo
+  </footer>
+</div>
+
+<script>
+// ─────────────────────────────────────────────────────────────
+//  PIN DI ACCESSO  —  per attivarlo metti RICHIEDI_PIN = true
+//  e cambia il PIN qui sotto. Serve solo a impedire che un
+//  paziente apra l'app sul tuo portatile: NON protegge dati
+//  sensibili (qui non ce ne sono). Lasciato spento per comodità.
+// ─────────────────────────────────────────────────────────────
+const RICHIEDI_PIN = false;
+const PIN = "0000";
+
+(function(){
+  if(!RICHIEDI_PIN) return;
+  if(sessionStorage.getItem('sf_ok')==='1') return;
+  const gate=document.getElementById('gate'),
+        inp=document.getElementById('pin'),
+        err=document.getElementById('pinErr');
+  gate.classList.add('on');
+  setTimeout(()=>inp.focus(),100);
+  inp.addEventListener('input',()=>{
+    if(inp.value.length>=PIN.length){
+      if(inp.value===PIN){
+        sessionStorage.setItem('sf_ok','1');
+        gate.classList.remove('on');
+      }else{
+        err.textContent='PIN errato';
+        inp.value='';
+        setTimeout(()=>err.textContent='',1400);
+      }
+    }
+  });
+})();
+
+// service worker (PWA installabile + offline)
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
